@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Riaz Faizal | Portofolio</title>
+    <!-- Font Inter & FontAwesome CDN -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* ==========================================================================
+           1. MODERN THEMING & VARIABLES (Fixed Sleek Dark Aesthetic)
+           ========================================================================== */
+        :root {
+            --bg-body: #090d16;
+            --bg-card: rgba(18, 24, 38, 0.7);
+            --bg-card-hover: rgba(26, 34, 53, 0.85);
+            --border-color: rgba(255, 255, 255, 0.08);
+            --border-hover: rgba(0, 242, 254, 0.4);
+            
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            
+            --accent-primary: #00f2fe;
+            --accent-secondary: #4facfe;
+            --accent-gradient: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%);
+            --accent-glow: rgba(0, 242, 254, 0.25);
+            
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.4);
+            --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.5);
+        }
+
+        /* ==========================================================================
+           2. BASE RESET & TYPOGRAPHY
+           ========================================================================== */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 50% 20%, rgba(0, 242, 254, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 85% 60%, rgba(79, 172, 254, 0.05) 0%, transparent 40%);
+        }
+
+        a { text-decoration: none; color: inherit; }
+        li { list-style: none; }
+
+        section {
+            padding: 7rem 2rem 5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin-bottom: 3.5rem;
+            letter-spacing: -0.5px;
+            display: inline-block;
+            background: linear-gradient(180deg, #ffffff 0%, #94a3b8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: var(--accent-gradient);
+            border-radius: 2px;
+            box-shadow: 0 0 12px var(--accent-primary);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            background: var(--accent-gradient);
+            color: #090d16;
+            font-weight: 700;
+            font-size: 0.95rem;
+            padding: 0.85rem 2.2rem;
+            border-radius: 50px;
+            box-shadow: 0 4px 20px var(--accent-glow);
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(0, 242, 254, 0.45);
+            filter: brightness(1.08);
+        }
+
+        /* ==========================================================================
+           3. NAVBAR (Glassmorphism)
+           ========================================================================== */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(9, 13, 22, 0.75);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            z-index: 1000;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            height: 75px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            color: var(--text-main);
+        }
+        .logo span { 
+            color: var(--accent-primary); 
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover { 
+            color: var(--accent-primary); 
+        }
+
+        .nav-socials {
+            display: flex;
+            gap: 1.2rem;
+            margin-left: 1rem;
+            padding-left: 1.5rem;
+            border-left: 1px solid var(--border-color);
+        }
+
+        .nav-socials a {
+            font-size: 1.05rem;
+            color: var(--text-muted);
+            transition: all 0.3s ease;
+        }
+
+        .nav-socials a:hover {
+            color: var(--accent-primary);
+            transform: translateY(-2px);
+        }
+
+        /* ==========================================================================
+           4. HERO SECTION (Centered Photo & Text Below)
+           ========================================================================== */
+        #home {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            min-height: 100vh;
+            gap: 2.5rem;
+            padding-top: 120px;
+            padding-bottom: 4rem;
+        }
+
+        .hero-image-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        /* Bingkai Kotak Presisi Modern (Ukuran Diperbesar) */
+        .profile-frame {
+            position: relative;
+            width: 320px;
+            height: 320px;
+            border-radius: 24px;
+            padding: 6px;
+            background: linear-gradient(135deg, rgba(0, 242, 254, 0.8), rgba(79, 172, 254, 0.2));
+            box-shadow: 0 0 50px rgba(0, 242, 254, 0.25);
+            transition: transform 0.4s ease;
+        }
+
+        .profile-frame:hover {
+            transform: translateY(-6px) scale(1.02);
+            box-shadow: 0 0 60px rgba(0, 242, 254, 0.35);
+        }
+
+        .profile-photo {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 18px;
+            background-color: var(--bg-body);
+            display: block;
+        }
+
+        .hero-content { 
+            max-width: 750px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .hero-tag {
+            display: inline-block;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--accent-primary);
+            background: rgba(0, 242, 254, 0.08);
+            border: 1px solid rgba(0, 242, 254, 0.2);
+            padding: 0.4rem 1.2rem;
+            border-radius: 30px;
+            margin-bottom: 1.2rem;
+        }
+
+        .hero-content h1 {
+            font-size: 3.8rem;
+            font-weight: 800;
+            line-height: 1.1;
+            letter-spacing: -1.5px;
+            margin-bottom: 1.2rem;
+            background: linear-gradient(180deg, #ffffff 0%, #cbd5e1 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-content p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            margin-bottom: 2rem;
+            max-width: 680px;
+        }
+
+        .hero-details {
+            background: var(--bg-card);
+            backdrop-filter: blur(12px);
+            padding: 1.5rem 2rem;
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+            margin-bottom: 2.2rem;
+            font-size: 0.95rem;
+            box-shadow: var(--shadow-sm);
+            text-align: left;
+            width: 100%;
+            max-width: 600px;
+        }
+
+        .hero-details ul li {
+            margin-bottom: 0.6rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            color: var(--text-muted);
+        }
+
+        .hero-details ul li:last-child { margin-bottom: 0; }
+        .hero-details ul li strong { color: var(--text-main); font-weight: 600; }
+
+        .hero-action-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .hero-socials {
+            display: flex;
+            gap: 0.8rem;
+        }
+
+        .social-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            background: var(--bg-card);
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+            font-size: 1.1rem;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .social-btn:hover {
+            color: var(--accent-primary);
+            border-color: var(--border-hover);
+            transform: translateY(-3px);
+            box-shadow: 0 0 20px var(--accent-glow);
+        }
+
+        /* ==========================================================================
+           5. SKILLS SECTION
+           ========================================================================== */
+        .skills-container {
+            display: flex;
+            flex-direction: column;
+            gap: 2.5rem;
+        }
+
+        .skills-category h3 {
+            margin-bottom: 1.2rem;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text-main);
+            letter-spacing: -0.3px;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 1.2rem;
+        }
+
+        .skill-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(10px);
+            padding: 1.1rem;
+            text-align: center;
+            border-radius: 14px;
+            border: 1px solid var(--border-color);
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: var(--text-main);
+            box-shadow: var(--shadow-sm);
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .skill-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--border-hover);
+            box-shadow: 0 8px 24px var(--accent-glow);
+            background: var(--bg-card-hover);
+        }
+
+        /* ==========================================================================
+           6. PROJECTS SECTION
+           ========================================================================== */
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(12px);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-sm);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--border-hover);
+            box-shadow: 0 16px 36px rgba(0, 0, 0, 0.6);
+            background: var(--bg-card-hover);
+        }
+
+        .project-img-wrapper {
+            position: relative;
+            overflow: hidden;
+            height: 200px;
+        }
+
+        .project-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .project-card:hover .project-img {
+            transform: scale(1.05);
+        }
+
+        .project-info {
+            padding: 1.8rem;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .project-info h3 { 
+            margin-bottom: 0.6rem; 
+            font-size: 1.25rem; 
+            font-weight: 700;
+            letter-spacing: -0.3px;
+        }
+
+        .project-info p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+            flex: 1;
+        }
+
+        .tags { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+        .tags span {
+            font-size: 0.75rem;
+            font-weight: 600;
+            background: rgba(0, 242, 254, 0.06);
+            padding: 0.3rem 0.8rem;
+            border-radius: 30px;
+            color: var(--accent-primary);
+            border: 1px solid rgba(0, 242, 254, 0.15);
+        }
+
+        /* ==========================================================================
+           7. CONTACT SECTION & FOOTER
+           ========================================================================== */
+        .contact-wrapper {
+            max-width: 620px;
+            margin: 0 auto;
+            background: var(--bg-card);
+            backdrop-filter: blur(12px);
+            padding: 2.8rem;
+            border-radius: 24px;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .form-group { margin-bottom: 1.5rem; }
+        .form-group label {
+            display: block;
+            margin-bottom: 0.6rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 0.9rem 1.1rem;
+            background: rgba(9, 13, 22, 0.6);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            color: var(--text-main);
+            font-family: inherit;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 12px var(--accent-glow);
+            background: rgba(9, 13, 22, 0.8);
+        }
+
+        footer {
+            text-align: center;
+            padding: 3rem 2rem;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            border-top: 1px solid var(--border-color);
+            margin-top: 5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.2rem;
+        }
+
+        .footer-socials {
+            display: flex;
+            gap: 1.2rem;
+        }
+
+        .footer-socials a {
+            color: var(--text-muted);
+            font-size: 1.2rem;
+            transition: color 0.3s ease;
+        }
+
+        .footer-socials a:hover {
+            color: var(--accent-primary);
+        }
+
+        /* ==========================================================================
+           8. RESPONSIVE MEDIA QUERIES
+           ========================================================================== */
+        @media (max-width: 968px) {
+            #home { 
+                padding-top: 110px; 
+                gap: 2rem;
+            }
+            .hero-content h1 { font-size: 3rem; }
+            .profile-frame { width: 260px; height: 260px; }
+        }
+
+        @media (max-width: 600px) {
+            .nav-links { display: none; } 
+            section { padding: 5rem 1.2rem 3rem; }
+            .hero-content h1 { font-size: 2.4rem; }
+            .hero-details { padding: 1.2rem; }
+            .contact-wrapper { padding: 1.8rem; }
+            .profile-frame { width: 210px; height: 210px; border-radius: 18px; }
+            .profile-photo { border-radius: 14px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav>
+        <div class="nav-container">
+            <a href="#home" class="logo">Riaz<span> Faizal</span></a>
+            <ul class="nav-links">
+                <li><a href="#home">Beranda</a></li>
+                <li><a href="#skills">Keahlian</a></li>
+                <li><a href="#portofolio">Portofolio</a></li>
+                <li><a href="#contact">Kontak</a></li>
+                
+                <!-- Ikon Media Sosial Navbar -->
+                <div class="nav-socials">
+                    <a href="https://linkedin.com/in/riaz-faizal" target="_blank" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="https://instagram.com/riazzfzl" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="https://facebook.com/riaz.faizal.12" target="_blank" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                </div>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION (Centered Layout) -->
+    <section id="home">
+        <!-- FOTO PROFIL KOTAK (Tengah Atas - Diperbesar) -->
+        <div class="hero-image-container">
+            <div class="profile-frame">
+                <img src="foto riaz.jpg.jpeg" alt="Riaz Faizal" class="profile-photo" onerror="this.style.display='none'; this.parentNode.innerHTML='<div style=\'display:flex;height:100%;align-items:center;justify-content:center;font-size:4rem;\'>👨‍💻</div>'">
+            </div>
+        </div>
+
+        <!-- DESKRIPSI (Di Bawah Foto) -->
+        <div class="hero-content">
+            <span class="hero-tag">IT Support &bull; Digital Marketing &bull; Fullstack Developer</span>
+            <p>
+                Lulusan Informatika Universitas Siliwangi (IPK 3,35). Memiliki keahlian terintegrasi antara teknis pemrograman, strategi bisnis, dan komunikasi interpersonal yang kuat. Berpengalaman sebagai organisator kreatif serta adaptif menghadapi tantangan industri digital.
+            </p>
+            
+            <div class="hero-details">
+                <ul>
+                    <li>🎓 <strong>Pendidikan :</strong> S1 Informatika, Universitas Siliwangi (Lulus 2024)</li>
+                    <li>🏆 <strong>Prestasi :</strong> Penerima Beasiswa JFLS Jabar 2023</li>
+                    <li>💼 <strong>Bisnis :</strong> Founder unit usaha mandiri di bidang fashion</li>
+                </ul>
+            </div>
+            
+            <!-- Tombol Aksi & Media Sosial Hero -->
+            <div class="hero-action-wrapper">
+                <a href="#contact" class="btn"><i class="fas fa-paper-plane"></i> Mari Berkolaborasi</a>
+                <div class="hero-socials">
+                    <a href="https://linkedin.com/in/riaz-faizal" target="_blank" class="social-btn" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="https://instagram.com/riazzfzl" target="_blank" class="social-btn" title="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="https://facebook.com/riaz.faizal.12" target="_blank" class="social-btn" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SKILLS SECTION -->
+    <section id="skills">
+        <h2 class="section-title">Keahlian Utama</h2>
+        <div class="skills-container">
+            
+            <div class="skills-category">
+                <h3>Technical & Design Skills</h3>
+                <div class="skills-grid">
+                    <div class="skill-card">HTML / CSS</div>
+                    <div class="skill-card">React JS</div>
+                    <div class="skill-card">Figma UI/UX</div>
+                    <div class="skill-card">MySQL</div>
+                    <div class="skill-card">Java script</div>
+                    <div class="skill-card">Python</div>
+                    <div class="skill-card">Laragon</div>
+                    <div class="skill-card">Nex JS</div>
+                    <div class="skill-card">C#</div>
+                    <div class="skill-card">IT Support</div>
+                </div>
+            </div>
+
+            <div class="skills-category">
+                <h3>Business & Communication Skills</h3>
+                <div class="skills-grid">
+                    <div class="skill-card">Public Relation</div>
+                    <div class="skill-card">Sales Strategy</div>
+                    <div class="skill-card">Digital Marketing</div>
+                    <div class="skill-card">Kewirausahaan</div>
+                    <div class="skill-card">Problem Solving</div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- PROJECTS SECTION -->
+    <section id="projects">
+        <h2 class="section-title">Portofolio</h2>
+        <div class="project-grid">
+            
+            <!-- Proyek 1 -->
+            <div class="project-card">
+                <div class="project-img-wrapper">
+                    <img src="abadi jaya store.png" alt="Fashion Brand" class="project-img" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'100%\' height=\'100%\' style=\'background:%23090d16\'><text x=\'50%\' y=\'50%\' fill=\'%2300f2fe\' font-size=\'22\' font-weight=\'bold\' text-anchor=\'middle\' dominant-baseline=\'central\'>Fashion Brand</text></svg>'">
+                </div>
+                <div class="project-info">
+                    <h3>Abadi Jaya Store</h3>
+                    <p>Membangun identitas brand pakaian dari hulu ke hilir. Mengatur strategi supply chain, manajemen finansial, hingga pemasaran digital.</p>
+                    <div class="tags">
+                        <span>Business Skill</span>
+                        <span>Marketing</span>
+                        <span>Management</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Proyek 2 -->
+            <div class="project-card">
+                <div class="project-img-wrapper">
+                    <img src="full stack 1.png" alt="Fullstack App" class="project-img" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'100%\' height=\'100%\' style=\'background:%23090d16\'><text x=\'50%\' y=\'50%\' fill=\'%2300f2fe\' font-size=\'22\' font-weight=\'bold\' text-anchor=\'middle\' dominant-baseline=\'central\'>Fullstack App</text></svg>'">
+                </div>
+                <div class="project-info">
+                    <h3>Sistem Web Aplikasi Interaktif</h3>
+                    <p>Pengembangan aplikasi berbasis web modern dengan arsitektur UI komponen yang re-usable, responsif, dan optimal.</p>
+                    <div class="tags">
+                        <span>React JS</span>
+                        <span>Tailwind CSS</span>
+                        <span>Figma</span>
+                        <span>PHP</span>
+                        <span>MySQL</span>
+                        <span>Python</span>
+                        <span>Html5</span>
+                        <span>Css</span>
+                        <span>Laragon</span>
+                        <span>Java script</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Proyek 3 -->
+            <div class="project-card">
+                <div class="project-img-wrapper">
+                    <img src="desain 3.jpeg" alt="JFLS Creative" class="project-img" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'100%\' height=\'100%\' style=\'background:%23090d16\'><text x=\'50%\' y=\'50%\' fill=\'%2300f2fe\' font-size=\'22\' font-weight=\'bold\' text-anchor=\'middle\' dominant-baseline=\'central\'>JFLS Creative</text></svg>'">
+                </div>
+                <div class="project-info">
+                    <h3>Graphic Designer</h3>
+                    <p>Bertanggung jawab dalam merancang aset publikasi visual kreatif untuk kebutuhan perusahaan.</p>
+                    <div class="tags">
+                        <span>Graphic Design</span>
+                        <span>Branding</span>
+                        <span>Communication</span>
+                    </div>
+                </div>
+            </div>
+
+             <!-- Proyek 4-->
+            <div class="project-card">
+                <div class="project-img-wrapper">
+                    <img src="IT Support 3.jpeg" alt="IT Support" class="project-img" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'100%\' height=\'100%\' style=\'background:%23090d16\'><text x=\'50%\' y=\'50%\' fill=\'%2300f2fe\' font-size=\'22\' font-weight=\'bold\' text-anchor=\'middle\' dominant-baseline=\'central\'>IT Support</text></svg>'">
+                </div>
+                <div class="project-info">
+                    <h3>IT Support</h3>
+                    <p>Memberikan bantuan teknis, merawat perangkat komputer, dan mengelola jaringan perusahaan. Tugas utamanya meliputi perbaikan perangkat keras, instalasi aplikasi, serta resolusi kendala teknologi.</p>
+                    <div class="tags">
+                        <span>Problem Solving</span>
+                        <span>Jaringan Komputer</span>
+                        <span>Web Programming</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- KONTAK SECTION -->
+    <section id="contact">
+        <h2 class="section-title">Hubungi Hubungan Kerja</h2>
+        <div class="contact-wrapper">
+            <form id="portfolioForm">
+                <div class="form-group">
+                    <label for="name">Nama Anda</label>
+                    <input type="text" id="name" required placeholder="Nama Lengkap / Perusahaan">
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" required placeholder="alamat@email.com">
+                </div>
+                <div class="form-group">
+                    <label for="message">Pesan / Rencana Proyek</label>
+                    <textarea id="message" rows="5" required placeholder="Tuliskan peluang kerja atau proyek kolaborasi di sini..."></textarea>
+                </div>
+                <button type="submit" class="btn" style="width: 100%; margin-top: 0.5rem;"><i class="fas fa-paper-plane"></i> Kirim Pesan</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-socials">
+            <a href="https://linkedin.com/in/riaz-faizal" target="_blank" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            <a href="https://instagram.com/riazzfzl" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="https://facebook.com/riaz.faizal.12" target="_blank" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+        </div>
+        <p>&copy; 2026 Riaz Faizal. All Rights Reserved.</p>
+    </footer>
+
+    <!-- JAVASCRIPT FOR DYNAMIC INTERACTIONS -->
+    <script>
+        // --- SIMULASI KIRIM FORM KONTAK ---
+        const form = document.getElementById('portfolioForm');
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const clientName = document.getElementById('name').value;
+            alert(`Halo ${clientName}, terima kasih sudah mengirim pesan! Simulasi pengiriman sukses.`);
+            form.reset();
+        });
+    </script>
+</body>
+</html>
